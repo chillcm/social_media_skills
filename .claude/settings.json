@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \"const s = require\\(''@fastify/swagger''\\); console.log\\(Object.keys\\(s\\)\\)\")",
+      "Bash(node -e \"const p = require\\(''@fastify/swagger/package.json''\\); console.log\\(p.version\\)\")",
+      "Bash(node test_login.js)",
+      "Bash(python3 -c \":*)",
+      "Bash(node test_publish.js)",
+      "Bash(node -e \"require\\(''./src/drivers/BaseDriver''\\); require\\(''./src/drivers/DouyinDriver''\\); console.log\\(''Syntax OK''\\)\")",
+      "Bash(node test_monitor.js)"
+    ],
+    "additionalDirectories": [
+      "/Users/nate/WorkSpace/casa/social-skills/src"
+    ]
+  }
+}

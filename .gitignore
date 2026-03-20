@@ -1,0 +1,10 @@
+node_modules/
+user_data/
+auth/
+data/
+logs/
+debug/
+screenshots/
+.env
+.DS_Store
+

@@ -1,0 +1,16 @@
+openapi: 3.0.3
+info:
+  title: Social Skills API
+  description: 通过 REST API 控制抖音、视频号等平台的内容发布与消息读取
+  version: 1.0.0
+components:
+  schemas: {}
+paths: {}
+servers:
+  - url: http://localhost:3000
+    description: Local
+tags:
+  - name: publish
+    description: 内容发布
+  - name: messages
+    description: 私信 / 消息

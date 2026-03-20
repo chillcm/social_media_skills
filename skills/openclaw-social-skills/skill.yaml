@@ -1,0 +1,64 @@
+name: social-skills-douyin-automation
+version: "1.0.0"
+description: >
+  Douyin creator inbox monitoring and auto-reply workflow. Use for scanning
+  conversations, deduplicating messages into SQLite, triggering real-time
+  alerts, and sending rule-based automated replies.
+language:
+  - zh-CN
+  - en
+tags:
+  - douyin
+  - playwright
+  - monitoring
+  - auto-reply
+  - sqlite
+
+entrypoints:
+  start_service:
+    command: npm start
+    cwd: .
+  api_only:
+    command: node src/app.js
+    cwd: .
+  login_once:
+    command: node test_login.js
+    cwd: .
+  monitor_debug:
+    command: node test_monitor.js
+    cwd: .
+
+env_required:
+  - LOG_LEVEL
+  - CHECK_INTERVAL
+  - BOT_SECRET
+  - HEADLESS_MODE
+
+workflow:
+  - name: periodic_scan
+    steps:
+      - Open Douyin chat page with persistent profile
+      - Scan conversation list incrementally (time-first + redundancy)
+      - Click each target conversation
+      - Scrape recent message tail from chat detail pane
+      - Save to SQLite with message UID dedup
+      - If latest sender is customer, emit immediate warning/notification
+      - If latest content equals configured keyword, send templated auto-reply once
+
+idempotency:
+  message_uid: sha1(conversation_key + user_id + content + timestamp)
+  storage: INSERT OR IGNORE into messages(msg_uid unique)
+  reply_guard: automated_reply_sent flag on matched message row
+
+time_normalization:
+  supported:
+    - HH:mm
+    - MM-DD
+    - YYYY-MM-DD
+    - 昨天 HH:mm
+    - 星期X HH:mm
+    - 周X HH:mm
+  rule:
+    - Convert to absolute unix timestamp before saving
+    - For weekday format, use most recent matching weekday
+
